@@ -1,0 +1,55 @@
+Algoritmo reporte_semanal_produccion_pan
+	Definir produccion_dia, cantidad_dias_registrados, promedio_diario_panes Como Real
+	Definir i, dias_produccion_baja, dias_produccion_adecuada, dias_produccion_sobresaliente, total_produccion_semana, num_dias_mayor_produccion, dias_menos_150_panes Como Entero
+	Escribir "Bienvenido a nuestro programa de produccion diaria"
+	Escribir "Debes ingresar la cantidad de produccion generada al día"
+	Escribir "Ingresa la produccion del dia"
+	Leer  produccion_dia
+	
+	cantidad_dias_registrados <- 0 
+	dias_produccion_baja <- 0
+	dias_produccion_adecuada <- 0
+	dias_produccion_sobresaliente <- 0
+	total_produccion_semana <- 0 
+	promedio_diario_panes <- 0
+	num_dias_mayor_produccion <- 0
+	dias_menos_150_panes <- 0
+	Para i<-1 Hasta 7 Con Paso 1 Hacer
+		cantidad_dias_registrados <- cantidad_dias_registrados +1
+		Si produccion_dia < 120 Entonces
+			dias_produccion_baja <- dias_produccion_baja +1
+			total_produccion_semana <- total_produccion_semana + produccion_dia
+			Escribir "Produccion baja"
+			Escribir "Ingresa la produccion del dia"
+			Leer  produccion_dia
+		SiNo
+			Si produccion_dia >= 120 y produccion_dia <= 180 Entonces
+				Si produccion_dia < 150  Entonces
+					dias_menos_150_panes <- dias_menos_150_panes +1
+				Fin Si
+				dias_produccion_adecuada <- dias_produccion_adecuada +1
+				total_produccion_semana <- total_produccion_semana + produccion_dia
+				Escribir "Produccion adecuada"
+				Escribir "Ingresa la produccion del dia"
+				Leer  produccion_dia
+			SiNo
+				Si produccion_dia > 180 Entonces
+					dias_produccion_sobresaliente <- dias_produccion_sobresaliente +1
+					num_dias_mayor_produccion <- +1
+					total_produccion_semana <- total_produccion_semana + produccion_dia
+					Escribir "Produccion sobresaliente"
+					Escribir "Ingresa la produccion del dia"
+					Leer  produccion_dia
+				Fin Si
+			FinSi
+		Fin Si
+		promedio_diario_panes <- total_produccion_semana / 7
+	Fin Para
+	
+	Escribir "La produccion total de la semana es de: ", total_produccion_semana, " Panes"
+	Escribir "El promedio diario de produccion es de: ", promedio_diario_panes , " panes"
+	Escribir "El numero de días con mayor producción es ", num_dias_mayor_produccion, " días"
+	Escribir "La cantidad de dias que quedaron por debajo de los 150 panes es de: ", dias_menos_150_panes
+	Escribir "Cantidad de dias ", cantidad_dias_registrados
+	
+FinAlgoritmo

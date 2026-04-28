@@ -1,0 +1,52 @@
+Funcion precio <- obtenerPrecio(codigo)
+    Definir precio Como Entero
+    Segun codigo Hacer
+        1: precio <- 2000 
+        2: precio <- 2500 
+        3: precio <- 4000 
+        De Otro Modo:
+            precio <- 0
+    FinSegun
+FinFuncion
+
+Algoritmo cafeteria_ventas
+    Definir codigo, cantidad, totalVenta, totalGeneral Como Entero
+    totalGeneral <- 0
+    codigo <- -1 
+    
+    Escribir "Bienvenidos a la tienda del colegio"
+    
+    Mientras codigo <> 0 Hacer
+        Escribir "Menú de productos:"
+        Escribir "1. Agua $2000"
+        Escribir "2. Galleta $2500"
+        Escribir "3. Jugo $4000"
+        Escribir "0. Terminar registro"
+        Escribir "Seleccione el código del producto:"
+        Leer codigo
+        
+        Si codigo <> 0 Entonces
+            Si codigo >= 1 Y codigo <= 3 Entonces
+                
+                Repetir
+                    Escribir "Ingrese la cantidad comprada, debe ser mayor a 0:"
+                    Leer cantidad
+                    Si cantidad <= 0 Entonces
+                        Escribir "La cantidad debe ser un número positivo."
+                    FinSi
+                Hasta Que cantidad > 0
+                
+                totalVenta <- obtenerPrecio(codigo) * cantidad
+                Escribir "Total de esta compra: $", totalVenta
+                
+                totalGeneral <- totalGeneral + totalVenta
+                
+            Sino
+                Escribir "Error: Código no válido. Intente de nuevo."
+            FinSi
+        FinSi
+    FinMientras
+    
+    Escribir "El total general vendido es: $", totalGeneral
+    
+FinAlgoritmo

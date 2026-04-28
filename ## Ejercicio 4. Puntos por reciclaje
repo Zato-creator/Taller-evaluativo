@@ -1,0 +1,42 @@
+SubProceso puntos <-  calcular_puntos(material_reciclado_Kg)
+	Definir puntos Como Real
+	puntos <- material_reciclado_Kg * 5
+FinSubProceso
+
+Algoritmo puntos_por_reciclaje
+	Definir puntos, material_reciclado_Kg, cantidad_estudiantes Como Real
+	Definir i Como Entero
+	Definir nombre_estudiante Como Caracter
+	Escribir "Bienvenidos a asignador de puntos por reciclaje en Kg."
+	
+	Repetir
+		Escribir "Ingrese la cantidad de estudiantes que van a entregar material reciclable: "
+		Leer cantidad_estudiantes
+		Si cantidad_estudiantes <= 0 Entonces
+			Escribir "La cantidad debe ser mayor que cero, intente de nuevo."
+		FinSi
+	Hasta Que cantidad_estudiantes > 0
+	Para i <- 1 Hasta cantidad_estudiantes Con Paso 1 Hacer
+		Escribir "Registro de estudiante #", i
+		Escribir "Nombre de estudiante: "
+		Leer nombre_estudiante
+		Repetir
+            Escribir "Ingrese los kilos reciclados máximo 30:"
+            Leer material_reciclado_Kg
+            Si material_reciclado_Kg < 0 O material_reciclado_Kg > 30 Entonces
+                Escribir "Valor inválido. Los kilos deben estar entre 0 y 30."
+            FinSi
+        Hasta Que material_reciclado_Kg >= 0 Y material_reciclado_Kg <= 30
+
+		puntos <- calcular_puntos(material_reciclado_Kg)
+		Escribir "Estudiante: ", nombre_estudiante
+		Escribir "Puntos obtenidos: ", puntos
+		Si puntos >= 50 Entonces
+            Escribir "Mensaje: Reconocimiento ganado"
+        SiNo
+            Escribir "Mensaje: Debe reciclar más"
+        FinSi
+
+	Fin Para
+FinAlgoritmo
+

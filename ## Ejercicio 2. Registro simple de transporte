@@ -1,0 +1,50 @@
+Algoritmo registro_simple_trasporte
+	Escribir "Bienvenido a tu sistema de registro y control de gastos de trasporte"
+	Escribir "Estos son los codigos disponibles para el registro"
+	Escribir " | 1 | Bus | $3000 | "
+	Escribir " | 2 | Metro | $3500 | "
+	Escribir " | 3 | Taxi | $8000 | "
+	Escribir " | 0 | Terminar registro | "
+	
+	Definir bus, metro, taxi, terminar_registro, totaL_gastado_trasporte, cantidad_viajes , codigo_registro Como Real
+	Escribir "Ingresa el codigo del Registro: "
+	Leer codigo_registro
+	bus <- 3000
+	metro <- 3500
+	taxi <- 8000
+	totaL_gastado_trasporte <- 0
+	cantidad_viajes <- 0
+	Repetir
+		Si codigo_registro >= 0 y codigo_registro <= 3 Entonces
+			Segun codigo_registro Hacer
+				1:
+					cantidad_viajes <- cantidad_viajes + 1
+					totaL_gastado_trasporte <- totaL_gastado_trasporte + bus
+					Escribir "Ingresa el siguiente codigo del Registro: "
+					Leer codigo_registro
+				2:
+					cantidad_viajes <- cantidad_viajes + 1
+					totaL_gastado_trasporte <- totaL_gastado_trasporte + metro
+					Escribir "Ingresa el siguiente codigo del Registro: "
+					Leer codigo_registro
+					
+				3:
+					cantidad_viajes <- cantidad_viajes + 1
+					totaL_gastado_trasporte <- totaL_gastado_trasporte + taxi
+					Escribir "Ingresa el siguiente codigo del Registro: "
+					Leer codigo_registro
+				De Otro Modo:
+					Si codigo_registro == 0 Entonces
+						Escribir "Gracias por usar nuestro software que tengas un excelente dia."
+					Fin Si
+			Fin Segun
+		SiNo
+			Escribir "El codigo que ingresaste para el registro es incorrecto por favor ingrea un codigo que se encuentre en la lista de codigos de trasporte."
+			Escribir "Ingresa el codigo del Registro: "
+			Leer codigo_registro
+		Fin Si
+	Hasta Que codigo_registro == 0
+	Escribir "La cantidad de viajes en este registro es de ", cantidad_viajes , " viajes"
+	Escribir "El total gastado en trasporte es de ", totaL_gastado_trasporte , " Pesos Col."
+	Escribir "Gracias por utilizar nuestro sistema de registro de viajes, que tengas un excelente dia."
+FinAlgoritmo

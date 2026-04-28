@@ -1,0 +1,31 @@
+Algoritmo registro_minutos_celular
+	Definir total_min_usados, promedio_min_usados, cantidad_dias_uso_alto, i, minutos_usados  Como Real
+	Definir valor_iteraciones Como Entero
+	total_min_usados <- 0
+	cantidad_dias_uso_alto <- 0
+	valor_iteraciones = 0
+	Escribir "Bienvenido a controlador de minutos semanales"
+	Escribir "Sique las instrucciones para llevar tu control de los minutos de tu celular"
+	Para i <- 1 Hasta 4 Con Paso 1 Hacer
+		Escribir "Ingresa los minutos usados la día ", i,":"
+		Leer minutos_usados
+		Mientras minutos_usados < 0 o minutos_usados > 240 Hacer
+			Escribir "El valor que ingreso es invalido no puede ingresar numeros negativos o los minutos no pueden superar lols 240 minutos "
+			Escribir "Ingresa los minutos usados la día ", i,":"
+			Leer minutos_usados
+		Fin Mientras
+		Si minutos_usados > 120 Entonces
+			Escribir "El día ", i , " tuvo un uso alto"
+			cantidad_dias_uso_alto <- cantidad_dias_uso_alto + 1
+		SiNo
+			Escribir "El día " , i , " tuvo un uso normal"
+		Fin Si
+		total_min_usados <- total_min_usados + minutos_usados
+		valor_iteraciones = i
+	Fin Para
+	Escribir "El total de minutos usados en esta semana son: ", total_min_usados
+	promedio_min_usados <- total_min_usados / valor_iteraciones
+	Escribir "El promedio de los minutos para estas ", valor_iteraciones , " días es de ", promedio_min_usados
+	Escribir "La cantidad de dias que hubo consumo alto es de ", cantidad_dias_uso_alto , " días"
+	
+FinAlgoritmo
